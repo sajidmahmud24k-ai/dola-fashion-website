@@ -1,101 +1,74 @@
-# Dola Fashion — Demo Website
-
-## English
-
-This is a static demo website (design prototype with demo data and demo imagery).
-Orders, bookings and payments are simulated — nothing real is processed.
-
-### Files
-
-- `index.html` — page shell (header, footer, bag drawer)
-- `style.css` — all styles (Dola palette: ivory, ink, gold, rose)
-- `app.js` — all pages, data and logic (single `DATA` object = one source of truth)
-- `assets/` — demo images
-- One folder per route (e.g. `shop/`, `product/noor/`) each containing an
-  `index.html` copy of the shell, so GitHub Pages path routing works
-- `404.html` — same shell; the app shows a friendly 404 view
-- `sitemap.xml`, `robots.txt`, `favicon.svg`, `.nojekyll`
-- `tools/make-routes.py` — regenerates the route folders from `index.html`
-
-### Put it on GitHub Pages
-
-1. Create a GitHub repository (for example `dolafashiondemo`).
-2. Upload **all files and folders** from this ZIP to the repository root
-   (keep the folder structure exactly as it is).
-3. In the repository go to **Settings → Pages**.
-4. Under "Build and deployment", choose **Deploy from a branch**,
-   branch `main`, folder `/ (root)`. Save.
-5. Wait 1–2 minutes, then open the Pages URL shown in Settings.
-
-### Preview on your computer
-
-Run this inside the unzipped folder:
-
-```
-python3 -m http.server 8000
-```
-
-Then open `http://localhost:8000/` in your browser.
-
-Note: opening `index.html` directly with `file://` will not route
-correctly — always use the local server above or GitHub Pages.
-
-### Changing things
-
-- Prices, products, designs, fabrics: edit the `DATA` object at the top
-  of `app.js`. Every page reads from there, so nothing can disagree.
-- Colors and fonts: edit the variables at the top of `style.css`.
-- After editing `index.html`, run `python3 tools/make-routes.py`
-  to refresh every route copy. (The script needs `__B__` tokens in
-  `index.html`; if you already generated once, restore the tokens first
-  or just copy your edit into each route file.)
-
----
+# Dola Fashion — Website v2 (Demo)
 
 ## বাংলা
 
-এটা একটা demo ওয়েবসাইট (design prototype, demo তথ্য আর demo ছবি দিয়ে বানানো)।
-Order, booking, payment — সব demo, আসল কিছু হয় না।
+এটা Dola Fashion-এর নতুন demo ওয়েবসাইট। আগের demo সাইটের সব feature এখানে আছে — shop, booking, designs, account, tracking, admin, staff app, POS — আর "View the demo as" role switcher-ও আছে।
 
-### ফাইলগুলো
+- সব order, booking আর payment **demo**। আসল টাকা নেওয়া হয় না।
+- সব ছবি AI দিয়ে বানানো demo ছবি ("Demo imagery" লেখা আছে)।
+- Data browser-এর localStorage-এ থাকে। "Reset demo data" চাপলে আগের demo data ফিরে আসে।
+- চালাতে হলে folder-টা যেকোনো static server-এ তুললেই হবে (যেমন GitHub Pages)। `index.html` খুললেই চলবে, তবে route ঠিকমতো কাজ করতে local server ভালো।
 
-- `index.html` — মূল পেজের কাঠামো (header, footer, bag)
-- `style.css` — সব design (Dola-র রঙ: ivory, ink, gold, rose)
-- `app.js` — সব পেজ, তথ্য আর কাজের নিয়ম। দাম/পণ্য সব এক জায়গায় (`DATA`)
-- `assets/` — demo ছবি
-- প্রতিটা পেজের জন্য আলাদা folder (যেমন `shop/`, `product/noor/`),
-  ভিতরে `index.html` — GitHub Pages-এ ঠিকমতো চলার জন্য
-- `404.html` — ভুল ঠিকানায় গেলে সুন্দর 404 পেজ দেখাবে
-- `sitemap.xml`, `robots.txt`, `favicon.svg`, `.nojekyll`
-- `tools/make-routes.py` — route folder আবার বানানোর script
+## English
 
-### GitHub Pages-এ তোলা
+A rebuilt demo storefront + admin for Dola Fashion (custom tailoring, Dhaka), written from scratch in plain HTML/CSS/JavaScript with path routing (one `index.html` shell per route).
 
-1. GitHub-এ একটা repository বানাও (যেমন `dolafashiondemo`)।
-2. এই ZIP-এর **সব ফাইল আর folder** repository-র মূল জায়গায় upload করো।
-   Folder-এর গঠন যেমন আছে তেমনই রাখো।
-3. Repository-তে **Settings → Pages**-এ যাও।
-4. "Build and deployment"-এ **Deploy from a branch** বেছে নাও,
-   branch `main`, folder `/ (root)`। Save করো।
-5. ১–২ মিনিট অপেক্ষা করে Settings-এ দেখানো Pages link খোলো।
+### Run locally
 
-### নিজের কম্পিউটারে দেখা
-
-ZIP খোলা folder-এর ভিতরে এই command চালাও:
-
-```
+```bash
+cd dola-fashion-site-v2
 python3 -m http.server 8000
+# open http://localhost:8000/
 ```
 
-তারপর browser-এ `http://localhost:8000/` খোলো।
+### What is inside
 
-মনে রেখো: `index.html`-এ double-click করে (`file://`) খুললে পেজ
-ঠিকমতো চলবে না। উপরের server বা GitHub Pages ব্যবহার করো।
+- Public store: home (curtain hero, story scroll, moods, Try the Look, fabric picker, designs rail, film/reels, bridal, live-price outfit builder), shop with search/filters, product pages, designs gallery, 7-step booking, guest checkout, guest order tracking, account, blog, info pages.
+- "View the demo as" role switcher with 13 roles and Reset demo data. Public guests never see personal data; the Customer role shows a labelled demo customer.
+- Admin: 21 modules (dashboard, customers, bookings, assignment, measurements, products, categories, designs, orders, production with 10 stages + 7 QC checks, inventory, suppliers, delivery, finance, expenses, marketing, reports, reviews, content/SEO, roles, settings) plus POS billing with receipt.
+- Staff app: assignments, 9 field steps, grouped measurement form.
+- One math source (`outfitMath`, `bookingMath`, `bagMath` in `app.js`) drives design cards, the builder, booking and checkout, so prices always agree. Bridal/wedding orders use a 50% advance rule.
+- Demo honesty: demo banner, demo labels on reviews/orders, no invented outlet shop number/floor. Real payment, login and SMS need a backend and merchant accounts — they remain simulated here.
 
-### কিছু বদলাতে চাইলে
+### Files
 
-- দাম, পণ্য, ডিজাইন, কাপড়: `app.js`-এর উপরের `DATA` অংশ বদলাও।
-  সব পেজ ওখান থেকেই তথ্য নেয়, তাই গোলমাল হবে না।
-- রঙ আর font: `style.css`-এর উপরের variable বদলাও।
-- `index.html` বদলালে `python3 tools/make-routes.py` চালিয়ে
-  সব route copy নতুন করে বানাও।
+- `index.html` + per-route shells, `style.css`, `app.js`
+- `assets/` — logo, favicons, demo imagery
+- `404.html`, `sitemap.xml`, `robots.txt`, `.nojekyll`
+
+Sitemap URLs use the planned GitHub Pages address; update them if the site is published elsewhere.
+
+---
+
+## v3 (2026-12-12)
+
+### বাংলা
+
+v3-তে সাইট আরও সুন্দর ও নিরাপদ করা হয়েছে — নতুন design/animation, নতুন পেজ
+(Eid ও Boishakh collection, wedding planner, video consult, swatch kit, style
+quiz, measure guide, gift cards, ঢাকায় বাড়িতে মাপের বাংলা পেজ), PWA
+(install করা যায়, offline পেজ আছে), আর security শক্ত করা হয়েছে: সব পেজে
+Content-Security-Policy, font নিজের সাইট থেকে (Google Fonts আর লাগে না),
+inline script নেই।
+
+- নিরাপত্তার বিস্তারিত: `SECURITY.md`
+- আসল দোকান চালুর ধাপে ধাপে তালিকা: `LAUNCH-CHECKLIST.md`
+- তবুও এটা **demo** — আসল order/payment/login এখনো হয় না।
+
+### English
+
+v3 adds the NOOLAM-style design upgrades, new routes (Eid/Boishakh
+collections, wedding planner, video consultation, swatch kit, style quiz,
+measure guide, gift cards, a Bengali Dhaka home-measurement landing page,
+account measurement card / loyalty / gift cards), PWA support with an
+offline page, and a security hardening pass: a strict Content-Security-Policy
+on every shell, self-hosted fonts (`assets/fonts/`), no inline scripts,
+canonical + Twitter-card meta, and a regenerated `sitemap.xml` (88 URLs).
+
+- Security details and honest demo limits: `SECURITY.md`
+- Step-by-step real-launch plan (backend, payments, courier, GitHub/Google
+  setup): `LAUNCH-CHECKLIST.md`
+- Shell maintenance: `node tools/update-shells.mjs` re-applies the
+  security/SEO treatment to all shells and rebuilds the sitemap.
+- Still a **demo** — real payment, login and SMS need the backend in the
+  launch checklist.
