@@ -1,4 +1,3 @@
-Contact: tel:+8801892580609
-Contact: https://wa.me/8801892580609
-Expires: 2027-12-31T23:59:59Z
+Contact: mailto:sajidmahmud24k@gmail.com
 Preferred-Languages: en, bn
+Canonical: https://sajidmahmud24k-ai.github.io/dola-fashion-website/.well-known/security.txt
