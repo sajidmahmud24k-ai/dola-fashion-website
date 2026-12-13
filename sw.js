@@ -1,57 +1,25 @@
-/* Dola Fashion v3 service worker — অফলাইন সাপোর্ট (ডেমো) */
-'use strict';
-const CACHE = 'dola-v3-1';
-const CORE = [
-  './',
-  './style.css',
-  './app.js',
-  './assets/fonts/fonts.css',
-  './assets/hero-atelier.webp',
-  './offline.html',
-  './manifest.webmanifest',
-];
-self.addEventListener('install', event => {
-  event.waitUntil(
-    caches.open(CACHE).then(cache => cache.addAll(CORE)).catch(() => caches.open(CACHE))
-  );
+/* Dola Fashion v4 service worker — offline shell */
+var CACHE = 'dola4-v1';
+var CORE = ['./', 'index.html', 'style.css', 'assets/fonts.css', 'assets/css-views.css',
+  'assets/js/data.js', 'assets/js/core.js', 'assets/js/anim.js', 'assets/js/home.js',
+  'assets/js/views.js', 'assets/js/footer.js', 'assets/js/app.js', 'offline.html'];
+self.addEventListener('install', function (e) {
+  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(CORE); }).then(function () { return self.skipWaiting(); }));
 });
-self.addEventListener('activate', event => {
-  event.waitUntil(
-    caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
-      .then(() => self.clients.claim())
-  );
+self.addEventListener('activate', function (e) {
+  e.waitUntil(caches.keys().then(function (keys) {
+    return Promise.all(keys.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k); }));
+  }).then(function () { return self.clients.claim(); }));
 });
-self.addEventListener('message', event => {
-  if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting();
-});
-self.addEventListener('fetch', event => {
-  const req = event.request;
-  if (req.method !== 'GET') return;
-  const url = new URL(req.url);
-  if (url.origin !== self.location.origin) return;
-  if (req.mode === 'navigate') {
-    event.respondWith(
-      fetch(req)
-        .then(res => {
-          const copy = res.clone();
-          caches.open(CACHE).then(cache => cache.put(req, copy)).catch(() => {});
-          return res;
-        })
-        .catch(() => caches.match(req).then(hit => hit || caches.match('./offline.html')))
-    );
-    return;
-  }
-  event.respondWith(
-    caches.match(req).then(hit => {
-      if (hit) return hit;
-      return fetch(req).then(res => {
-        if (res && res.status === 200 && (url.pathname.includes('/assets/') || /\.(css|js|webmanifest|woff2)$/.test(url.pathname))) {
-          const copy = res.clone();
-          caches.open(CACHE).then(cache => cache.put(req, copy)).catch(() => {});
-        }
-        return res;
-      });
+self.addEventListener('fetch', function (e) {
+  if (e.request.method !== 'GET') return;
+  e.respondWith(
+    fetch(e.request).then(function (res) {
+      var copy = res.clone();
+      caches.open(CACHE).then(function (c) { c.put(e.request, copy); });
+      return res;
+    }).catch(function () {
+      return caches.match(e.request).then(function (hit) { return hit || caches.match('offline.html'); });
     })
   );
 });
