@@ -72,3 +72,25 @@ canonical + Twitter-card meta, and a regenerated `sitemap.xml` (88 URLs).
   security/SEO treatment to all shells and rebuilds the sitemap.
 - Still a **demo** — real payment, login and SMS need the backend in the
   launch checklist.
+
+## Folder guide
+
+Each top-level folder is one page route of the live site (for example
+`shop/`, `collections/`, `checkout/`, `account/`), so folder names are
+part of the public URLs and must not be renamed or moved.
+
+- `index.html`, `404.html`, `offline.html` — home, not-found and offline pages
+- `about/`, `our-story/`, `blog/`, `faq/`, `privacy/`, `terms/`,
+  `delivery-policy/` — information pages
+- `shop/`, `collections/`, `product/`, `designs/`, `bag/`, `checkout/`,
+  `wishlist/`, `track/`, `tracking/`, `gift-cards/` — shopping flow (demo)
+- `account/`, `admin/`, `staff/`, `pos/` — account and staff screens (demo)
+- `book/`, `dhaka-home-measurement/`, `measure-guide/`,
+  `custom-dressmaking/`, `style-quiz/`, `swatch-kit/`, `video-consult/`,
+  `wedding-planner/`, `outlet/` — booking and service pages
+- `assets/` — images, fonts and other static files used by the pages
+- `style.css`, `app.js` — shared styles and script for all pages
+- `sw.js`, `manifest.webmanifest` — PWA service worker and app manifest
+- `sitemap.xml`, `robots.txt` — search-engine files (sitemap is generated)
+- `SECURITY.md` — security notes and honest demo limits
+- `LAUNCH-CHECKLIST.md` — step-by-step plan for a real launch
