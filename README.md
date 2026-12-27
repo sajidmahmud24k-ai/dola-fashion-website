@@ -1,96 +1,96 @@
-# Dola Fashion — Website v2 (Demo)
+# Dola Fashion — Landing Page
 
-## বাংলা
+এক পেজের landing page। HTML, CSS, JavaScript আর Bootstrap 5.3.8 দিয়ে বানানো।
+Phone, tablet, laptop, বড় screen — সব জায়গায় ঠিকমতো দেখাবে।
 
-এটা Dola Fashion-এর নতুন demo ওয়েবসাইট। আগের demo সাইটের সব feature এখানে আছে — shop, booking, designs, account, tracking, admin, staff app, POS — আর "View the demo as" role switcher-ও আছে।
+## কীভাবে খুলবে
 
-- সব order, booking আর payment **demo**। আসল টাকা নেওয়া হয় না।
-- সব ছবি AI দিয়ে বানানো demo ছবি ("Demo imagery" লেখা আছে)।
-- Data browser-এর localStorage-এ থাকে। "Reset demo data" চাপলে আগের demo data ফিরে আসে।
-- চালাতে হলে folder-টা যেকোনো static server-এ তুললেই হবে (যেমন GitHub Pages)। `index.html` খুললেই চলবে, তবে route ঠিকমতো কাজ করতে local server ভালো।
+`index.html` ফাইলটা browser-এ খুললেই page দেখা যাবে।
+তবে font, Bootstrap, icon আর Google Map আসে internet থেকে,
+তাই internet ছাড়া design পুরোপুরি আসবে না।
 
-## English
+## Google Form link বসানো
 
-A rebuilt demo storefront + admin for Dola Fashion (custom tailoring, Dhaka), written from scratch in plain HTML/CSS/JavaScript with path routing (one `index.html` shell per route).
+এখন Google Form-এর link নেই, তাই **Book Home Measurement** button
+WhatsApp-এ booking message পাঠায়।
 
-### Run locally
+Link পেলে শুধু এই একটা কাজ:
 
-```bash
-cd dola-fashion-site-v2
-python3 -m http.server 8000
-# open http://localhost:8000/
-```
+1. `assets/js/main.js` ফাইলটা খোলো।
+2. একদম ওপরে এই লাইনটা খুঁজো:
 
-### What is inside
+   ```js
+   var GOOGLE_FORM_URL = "";
+   ```
 
-- Public store: home (curtain hero, story scroll, moods, Try the Look, fabric picker, designs rail, film/reels, bridal, live-price outfit builder), shop with search/filters, product pages, designs gallery, 7-step booking, guest checkout, guest order tracking, account, blog, info pages.
-- "View the demo as" role switcher with 13 roles and Reset demo data. Public guests never see personal data; the Customer role shows a labelled demo customer.
-- Admin: 21 modules (dashboard, customers, bookings, assignment, measurements, products, categories, designs, orders, production with 10 stages + 7 QC checks, inventory, suppliers, delivery, finance, expenses, marketing, reports, reviews, content/SEO, roles, settings) plus POS billing with receipt.
-- Staff app: assignments, 9 field steps, grouped measurement form.
-- One math source (`outfitMath`, `bookingMath`, `bagMath` in `app.js`) drives design cards, the builder, booking and checkout, so prices always agree. Bridal/wedding orders use a 50% advance rule.
-- Demo honesty: demo banner, demo labels on reviews/orders, no invented outlet shop number/floor. Real payment, login and SMS need a backend and merchant accounts — they remain simulated here.
+3. দুইটা উদ্ধৃতি চিহ্নের ভেতরে form-এর link বসাও:
 
-### Files
+   ```js
+   var GOOGLE_FORM_URL = "https://forms.gle/তোমার-link";
+   ```
 
-- `index.html` + per-route shells, `style.css`, `app.js`
-- `assets/` — logo, favicons, demo imagery
-- `404.html`, `sitemap.xml`, `robots.txt`, `.nojekyll`
+4. Save করো। ব্যস, সব Book button এখন Google Form খুলবে।
 
-Sitemap URLs use the planned GitHub Pages address; update them if the site is published elsewhere.
+## যা যা আছে
 
----
+- ওপরে topbar: ফোন, email, outlet ঠিকানা, factory ঠিকানা (Dhalibari, Bashundhara), Facebook, Instagram, LinkedIn, WhatsApp
+- Page খুললে আসল velvet পর্দা খুলে logo দেখা যায়
+- 6 Steps: বাম থেকে ডানে, scroll করলে step বদলায়, click করলেও বদলায়
+- ভাসমান গোল navbar, phone-এ menu button
+- Navbar-এ **বাংলা | EN** switch: বাংলায় টিপ দিলে সব লেখা বাংলা, EN-এ টিপ দিলে সব English (পছন্দটা মনে থাকে)
+- Phone-এ Collection একটা একটা করে card, swipe / arrow / dot দিয়ে বদলানো যায়
+- Hero video, দুইটা button, দাম/সার্ভিস/ঠিকানার তথ্য, চলমান ticker
+- Collection: Three Piece, Kurti, Dress, Gown — প্রতিটায় WhatsApp order button
+- Outlet: ছবি, খোলার সময়, ঠিকানা, Google Map, Get Directions button
+- Footer: logo, Factory Location (Dhalibari, Bashundhara, Dhaka), Collection link, Useful Links, message form
+- Message form submit করলে লেখাগুলো WhatsApp-এ ready হয়ে খুলবে
+- ডানদিকে WhatsApp button, scroll করলে ওপরে ওঠার button
+- Scroll করলে animation, ওপরে scroll progress bar
 
-## v3 (2026-12-12)
+## ফাইল কোথায়
 
-### বাংলা
+- `index.html` — পুরো page
+- `assets/css/style.css` — design
+- `assets/js/main.js` — button, form, menu, animation
+- `assets/js/v7.js` — বাংলা/English switch আর phone-এর collection carousel
+- `assets/img/` — logo, favicon, collection আর outlet-এর ছবি
+- `assets/video/hero.mp4` — বড় screen-এর hero video
+- `assets/video/hero-mobile.mp4` — phone-এর জন্য হালকা video
 
-v3-তে সাইট আরও সুন্দর ও নিরাপদ করা হয়েছে — নতুন design/animation, নতুন পেজ
-(Eid ও Boishakh collection, wedding planner, video consult, swatch kit, style
-quiz, measure guide, gift cards, ঢাকায় বাড়িতে মাপের বাংলা পেজ), PWA
-(install করা যায়, offline পেজ আছে), আর security শক্ত করা হয়েছে: সব পেজে
-Content-Security-Policy, font নিজের সাইট থেকে (Google Fonts আর লাগে না),
-inline script নেই।
+## রঙ আর font
 
-- নিরাপত্তার বিস্তারিত: `SECURITY.md`
-- আসল দোকান চালুর ধাপে ধাপে তালিকা: `LAUNCH-CHECKLIST.md`
-- তবুও এটা **demo** — আসল order/payment/login এখনো হয় না।
+- রঙ: `#252525`, `#D6BE9C`, সাদা `#FFFFFF`
+- Heading: Playfair Display, লেখা: Inter, বাংলা: Hind Siliguri
 
-### English
+## Factory-র ঠিকানা
 
-v3 adds the NOOLAM-style design upgrades, new routes (Eid/Boishakh
-collections, wedding planner, video consultation, swatch kit, style quiz,
-measure guide, gift cards, a Bengali Dhaka home-measurement landing page,
-account measurement card / loyalty / gift cards), PWA support with an
-offline page, and a security hardening pass: a strict Content-Security-Policy
-on every shell, self-hosted fonts (`assets/fonts/`), no inline scripts,
-canonical + Twitter-card meta, and a regenerated `sitemap.xml` (88 URLs).
+Footer আর topbar-এ **Factory Location: Dhalibari, Bashundhara, Dhaka** বসানো আছে,
+Google Map linkসহ। ঠিকানা বদলালে `assets/js/main.js`-এর ওপরে
+`FACTORY_LOCATION` লাইনটা বদলে দিলেই হবে।
 
-- Security details and honest demo limits: `SECURITY.md`
-- Step-by-step real-launch plan (backend, payments, courier, GitHub/Google
-  setup): `LAUNCH-CHECKLIST.md`
-- Shell maintenance: `node tools/update-shells.mjs` re-applies the
-  security/SEO treatment to all shells and rebuilds the sitemap.
-- Still a **demo** — real payment, login and SMS need the backend in the
-  launch checklist.
+## v2-তে নতুন যা আছে
 
-## Folder guide
+- প্রতিটা section আরো সুন্দর, গোছানো, কম ফাঁকা জায়গা
+- সব ছবি চারকোনা, gold corner design, hover-এ shine
+- নতুন **6 Steps** section: ডান থেকে বামে ১ থেকে ৬ ধাপ,
+  scroll করলে gold line ডান থেকে বামে আঁকা হয়
+- Footer-এ Factory Location
+- আরো scroll animation: ছবি clip reveal, heading-এর gold line,
+  button-এ magnetic hover, Top-Up button-এ scroll progress ring
 
-Each top-level folder is one page route of the live site (for example
-`shop/`, `collections/`, `checkout/`, `account/`), so folder names are
-part of the public URLs and must not be renamed or moved.
+## v4-তে নতুন যা আছে
 
-- `index.html`, `404.html`, `offline.html` — home, not-found and offline pages
-- `about/`, `our-story/`, `blog/`, `faq/`, `privacy/`, `terms/`,
-  `delivery-policy/` — information pages
-- `shop/`, `collections/`, `product/`, `designs/`, `bag/`, `checkout/`,
-  `wishlist/`, `track/`, `tracking/`, `gift-cards/` — shopping flow (demo)
-- `account/`, `admin/`, `staff/`, `pos/` — account and staff screens (demo)
-- `book/`, `dhaka-home-measurement/`, `measure-guide/`,
-  `custom-dressmaking/`, `style-quiz/`, `swatch-kit/`, `video-consult/`,
-  `wedding-planner/`, `outlet/` — booking and service pages
-- `assets/` — images, fonts and other static files used by the pages
-- `style.css`, `app.js` — shared styles and script for all pages
-- `sw.js`, `manifest.webmanifest` — PWA service worker and app manifest
-- `sitemap.xml`, `robots.txt` — search-engine files (sitemap is generated)
-- `SECURITY.md` — security notes and honest demo limits
-- `LAUNCH-CHECKLIST.md` — step-by-step plan for a real launch
+- 6 Steps এখন পুরনো Dola site-এর মতো cream রঙের, **বাম থেকে ডানে** ১ থেকে ৬,
+  বড় ছবি/icon ওপরে বদলায়, scroll আর click দুইভাবেই step বদলায়,
+  শেষে Start booking button
+- Topbar আর footer-এ factory ঠিকানা: Dhalibari, Bashundhara
+- Book Home Measurement button আরো সুন্দর: gold gradient, shine, calendar icon
+- পর্দা এখন আসল velvet কাপড়ের ছবি, গুছিয়ে দুই পাশে খোলে, golden আলো আসে
+
+## v6-তে নতুন যা আছে
+
+- পর্দা এখন **আসল video**: ভারী velvet পর্দা সত্যিই গুছিয়ে দুই পাশে খোলে,
+  golden আলো আসে, তারপর কাটা/লাফ ছাড়াই hero video শুরু হয়
+- Page খুললে প্রায় ৩ সেকেন্ডের intro, tap/click করলেই skip হয়ে hero আসে
+- 6 Steps-এ **golden chain line**: ছোট ছোট সোনালি বিন্দু আর link ring দিয়ে
+  cardগুলো ১ থেকে ৬ পর্যন্ত যুক্ত, scroll/click-এ chain জ্বলে ওঠে

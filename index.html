@@ -1,88 +1,511 @@
-<!DOCTYPE html>
-<html lang="en" data-route="home">
+<!doctype html>
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Dola Fashion — Custom Tailoring &amp; Ready Outfits</title>
-<meta name="description" content="Dola Fashion: custom-stitched three-piece, two-piece, kurti and bridal outfits with home measurement, transparent prices and demo online booking.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="theme-color" content="#111110">
-<link rel="icon" type="image/png" sizes="192x192" href="./assets/img/dola-favicon-192.png">
-<link rel="apple-touch-icon" href="./assets/img/dola-favicon-192.png">
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="stylesheet" href="./assets/fonts.css">
-<link rel="stylesheet" href="./style.css">
-<link rel="stylesheet" href="./assets/css-views.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ClothingStore","name":"Dola Fashion","description":"Custom tailoring demo store: three-piece, two-piece, kurti and bridal outfits.","currenciesAccepted":"BDT","priceRange":"৳৳"}</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dola Fashion — Your Perfect Fit, Designed Around You</title>
+  <meta name="description" content="Dola Fashion: three piece, kurti, dress and gown, stitched to your measurement. Home measurement in Dhaka. Outlet at Level 3, Jamuna Future Park, Kuril, Dhaka 1229.">
+  <meta property="og:title" content="Dola Fashion — Your Perfect Fit, Designed Around You">
+  <meta property="og:description" content="Personalised fashion with professional home measurement in Dhaka.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/img/hero-poster.jpg">
+  <meta name="theme-color" content="#252525">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/img/favicon-512.png">
+  <link rel="apple-touch-icon" href="assets/img/favicon-192.png">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&family=Hind+Siliguri:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/style.css?v=8" rel="stylesheet">
+  <script>try{var __l=new URLSearchParams(location.search).get("lang")||localStorage.getItem("dola-lang");if(__l==="bn"||__l==="en")document.documentElement.lang=__l;}catch(e){}</script>
 </head>
 <body>
-<a class="skip-link" href="#app">Skip to content</a>
-<div class="demo-banner" role="note">Design prototype with demo data — prices, reviews and outlet details are samples.</div>
-<header class="site-header" id="siteHeader">
-  <nav class="pill-nav" aria-label="Main">
-    <button class="icon-btn nav-burger" id="navBurger" aria-label="Open menu" aria-expanded="false">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>
-    </button>
-    <a class="brand" href="./" aria-label="Dola Fashion home">
-      <img src="./assets/img/dola-logo-transparent.png" alt="Dola Fashion" width="150" height="51">
-    </a>
-    <ul class="nav-links" id="navLinks">
-      <li><a href="./shop/">Shop</a></li>
-      <li><a href="./designs/">Designs</a></li>
-      <li><a href="./custom-dressmaking/">Dressmaking</a></li>
-      <li><a href="./book/">Book</a></li>
-      <li><a href="./collections/">Collections</a></li>
-      <li><a href="./blog/">Blog</a></li>
-      <li><a href="./outlet/">Outlet</a></li>
-    </ul>
-    <div class="nav-actions">
-      <button class="icon-btn" id="searchBtn" aria-label="Search">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-      </button>
-      <a class="icon-btn" href="./account/wishlist/" aria-label="Wishlist">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.5-9-9c-1.2-2.8.6-6 3.6-6C9 5 12 8 12 8s3-3 5.4-3C20.4 5 22.2 8.2 21 11c-2 4.5-9 9-9 9z" stroke="currentColor" stroke-width="1.7" fill="none"/></svg>
-        <span class="count-badge" id="wishCount" hidden>0</span>
-      </a>
-      <a class="icon-btn" href="./bag/" aria-label="Shopping bag">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2L5 8z" stroke="currentColor" stroke-width="1.7" fill="none"/><path d="M9 8V6a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="1.7" fill="none"/></svg>
-        <span class="count-badge" id="bagCount" hidden>0</span>
-      </a>
-      <a class="btn btn-gold btn-sm nav-cta" href="./book/">Book a Fitting</a>
+  <!-- Curtain-opening logo intro -->
+  <div class="curtain curtain-video-intro" id="curtain" aria-hidden="true" title="Tap to skip">
+    <video class="curtain-video" id="curtainVideo" muted playsinline preload="auto" poster="assets/img/curtain-poster.jpg"></video>
+    <div class="curtain-flash" aria-hidden="true"></div>
+    <div class="curtain-center">
+      <span class="curtain-logo-wrap"><img src="assets/img/dola-logo.png" alt="" width="1136" height="336"></span>
+      <span class="curtain-line"></span>
+      <p>DOLA FASHION · DHAKA</p>
     </div>
-  </nav>
-  <div class="role-bar">
-    <label for="roleSelect">View the demo as</label>
-    <select id="roleSelect" aria-label="View the demo as"></select>
-    <span class="role-note" id="roleNote"></span>
   </div>
-  <div class="search-panel" id="searchPanel" hidden>
-    <form id="searchForm" role="search">
-      <label class="sr-only" for="searchInput">Search products and designs</label>
-      <input id="searchInput" type="search" maxlength="60" placeholder="Search three-piece, jamdani, bridal…" autocomplete="off">
-      <button class="btn btn-dark btn-sm" type="submit">Search</button>
-    </form>
+  
+  <!-- Real brand icons: official glyph shapes in brand colours -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="igGradient" x1="0%" y1="100%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#feda75"/><stop offset="28%" stop-color="#fa7e1e"/>
+        <stop offset="52%" stop-color="#d62976"/><stop offset="76%" stop-color="#962fbf"/>
+        <stop offset="100%" stop-color="#4f5bd5"/>
+      </linearGradient>
+      <symbol id="icon-facebook" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="12" fill="#1877F2"/>
+        <path fill="#fff" d="M13.6 21.5v-7.1h2.4l.36-2.8H13.6V9.8c0-.81.23-1.36 1.4-1.36h1.5V5.95c-.26-.03-1.15-.11-2.18-.11-2.16 0-3.64 1.32-3.64 3.74v2.02H8.25v2.8h2.43v7.1h2.92z"/>
+      </symbol>
+      <symbol id="icon-instagram" viewBox="0 0 24 24">
+        <rect x="1" y="1" width="22" height="22" rx="6.5" fill="url(#igGradient)"/>
+        <rect x="5.2" y="5.2" width="13.6" height="13.6" rx="4.2" fill="none" stroke="#fff" stroke-width="1.9"/>
+        <circle cx="12" cy="12" r="3.4" fill="none" stroke="#fff" stroke-width="1.9"/>
+        <circle cx="16.9" cy="7.1" r="1.25" fill="#fff"/>
+      </symbol>
+      <symbol id="icon-linkedin" viewBox="0 0 24 24">
+        <rect x="1" y="1" width="22" height="22" rx="4.5" fill="#0A66C2"/>
+        <circle cx="7.1" cy="7.3" r="1.65" fill="#fff"/>
+        <rect x="5.55" y="10.1" width="3.1" height="8.2" fill="#fff"/>
+        <path fill="#fff" d="M11.1 18.3v-8.2h2.97v1.12h.04c.41-.78 1.42-1.61 2.93-1.61 3.13 0 3.71 2.06 3.71 4.74v3.95h-3.1v-3.5c0-.84-.02-1.91-1.17-1.91-1.17 0-1.35.91-1.35 1.85v3.56h-3.03z"/>
+      </symbol>
+      <symbol id="icon-whatsapp" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="12" fill="#25D366"/>
+        <path fill="#fff" d="M12.04 4.6c-4.08 0-7.4 3.3-7.4 7.38 0 1.3.34 2.58.99 3.7L4.6 19.4l3.82-1c1.08.59 2.3.9 3.62.9 4.08 0 7.4-3.31 7.4-7.38 0-1.97-.77-3.83-2.17-5.22A7.33 7.33 0 0 0 12.04 4.6zm0 13.46c-1.13 0-2.24-.3-3.2-.88l-.23-.14-2.38.63.64-2.32-.15-.24a6.1 6.1 0 0 1-.94-3.23c0-3.37 2.75-6.11 6.13-6.11 1.63 0 3.17.64 4.32 1.79a6.07 6.07 0 0 1 1.79 4.32c0 3.37-2.75 6.18-6.98 6.18zm3.36-4.58c-.18-.09-1.09-.54-1.26-.6-.17-.06-.29-.09-.42.09-.12.19-.48.6-.59.72-.11.12-.22.14-.4.05-.18-.1-.78-.29-1.48-.92-.55-.49-.92-1.09-1.03-1.27-.11-.19.01-.29.08-.38.08-.08.18-.21.27-.32.09-.11.12-.19.18-.31.06-.13.03-.24-.01-.33-.05-.1-.42-1.01-.57-1.38-.15-.36-.3-.31-.42-.32h-.35c-.13 0-.32.05-.49.23-.17.19-.64.63-.64 1.53s.66 1.78.75 1.9c.09.12 1.3 1.98 3.14 2.78.44.19.78.3 1.05.39.44.14.84.12 1.16.07.35-.05 1.09-.44 1.24-.87.15-.43.15-.8.11-.87-.05-.08-.18-.12-.36-.21z"/>
+      </symbol>
+      <symbol id="icon-whatsapp-white" viewBox="0 0 24 24">
+        <path fill="#fff" d="M12.04 2.2c-5.42 0-9.83 4.4-9.83 9.8 0 1.73.45 3.42 1.31 4.91L2.2 21.8l5.06-1.33c1.43.78 3.05 1.19 4.78 1.19 5.42 0 9.83-4.4 9.83-9.8 0-2.62-1.02-5.08-2.88-6.93A9.74 9.74 0 0 0 12.04 2.2zm0 17.86c-1.5 0-2.97-.4-4.25-1.16l-.3-.18-3.16.83.84-3.08-.2-.31a8.1 8.1 0 0 1-1.24-4.3c0-4.47 3.65-8.11 8.13-8.11 2.17 0 4.21.85 5.74 2.38a8.06 8.06 0 0 1 2.38 5.73c0 4.47-3.65 8.2-9.24 8.2zm4.46-6.08c-.25-.12-1.45-.71-1.67-.8-.22-.08-.39-.12-.55.12-.17.25-.64.8-.78.96-.15.16-.29.18-.54.06-.24-.12-1.03-.38-1.97-1.22-.73-.65-1.22-1.45-1.36-1.69-.15-.25.01-.38.11-.5.1-.11.24-.28.36-.42.12-.15.16-.25.24-.42.08-.17.04-.32-.02-.44-.06-.13-.55-1.34-.76-1.83-.2-.48-.4-.42-.55-.42h-.47c-.16 0-.43.06-.65.3-.23.25-.85.83-.85 2.03s.87 2.36 1 2.52c.12.16 1.72 2.63 4.17 3.69.58.25 1.04.4 1.39.51.59.19 1.12.16 1.54.1.47-.07 1.45-.59 1.65-1.16.2-.57.2-1.06.15-1.16-.06-.1-.23-.16-.48-.28z"/>
+      </symbol>
+    </defs>
+  </svg>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgressBar"></span></div>
+  <a class="skip-link" href="#collection">Skip to collection</a>
+
+  <!-- Topbar -->
+  <div class="topbar">
+    <div class="container-xl topbar-inner">
+      <div class="topbar-left">
+        <a href="tel:+8801892580609"><i class="bi bi-telephone-fill" aria-hidden="true"></i><span>01892-580609</span></a>
+        <a class="topbar-hide-sm" href="mailto:info@dolafashion.bd"><i class="bi bi-envelope-fill" aria-hidden="true"></i><span>info@dolafashion.bd</span></a>
+        <span class="topbar-address topbar-hide-md"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i><span>Outlet: Jamuna Future Park, Level 3</span></span>
+        <a class="topbar-factory topbar-hide-lg" href="https://www.google.com/maps/search/?api=1&query=Dhalibari%2C+Bashundhara%2C+Dhaka" target="_blank" rel="noopener"><i class="bi bi-buildings-fill" aria-hidden="true"></i><span>Factory: Dhalibari, Bashundhara</span></a>
+      </div>
+      <nav class="topbar-social" aria-label="Dola Fashion on social media">
+        <a href="https://www.facebook.com/dolafashionhouse" target="_blank" rel="noopener" aria-label="Facebook"><svg class="brand-icon" aria-hidden="true"><use href="#icon-facebook"></use></svg></a>
+        <a href="https://www.instagram.com/dolafashionh" target="_blank" rel="noopener" aria-label="Instagram"><svg class="brand-icon" aria-hidden="true"><use href="#icon-instagram"></use></svg></a>
+        <a href="https://www.linkedin.com/in/dola-fashion-house-74461a3b3" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="brand-icon" aria-hidden="true"><use href="#icon-linkedin"></use></svg></a>
+        <a href="https://wa.me/8801892580609" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="brand-icon" aria-hidden="true"><use href="#icon-whatsapp"></use></svg></a>
+      </nav>
+    </div>
   </div>
-</header>
 
-<div id="app" tabindex="-1"></div>
-<div id="footer"></div>
+  <!-- Navbar: floating pill, like the old Dola site -->
+  <header class="site-header" id="siteHeader">
+    <div class="container-xl">
+      <div class="nav-pill" id="navPill">
+        <a class="brand" href="#home" aria-label="Dola Fashion — home">
+          <img src="assets/img/dola-logo.png" alt="DOLA" width="1136" height="336">
+        </a>
+        <nav class="main-nav" aria-label="Main">
+          <a class="nav-link is-active" href="#home" data-nav="home">Home</a>
+          <a class="nav-link" href="#collection" data-nav="collection">Collection</a>
+          <a class="nav-link" href="#outlet" data-nav="outlet">Outlet</a>
+          <a class="nav-link" href="#contact" data-nav="contact">Contact</a>
+        </nav>
+        <a class="btn-book js-book" href="https://wa.me/8801892580609" target="_blank" rel="noopener">
+          <i class="bi bi-calendar-check-fill" aria-hidden="true"></i><span>Book Home Measurement</span><i class="bi bi-arrow-right" aria-hidden="true"></i>
+        </a>
+        <div class="lang-switch" role="group" aria-label="Language / ভাষা">
+          <button type="button" class="lang-btn" data-lang-btn="bn" lang="bn" aria-pressed="false">বাংলা</button>
+          <span class="lang-sep" aria-hidden="true">|</span>
+          <button type="button" class="lang-btn is-active" data-lang-btn="en" aria-pressed="true">EN</button>
+        </div>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+      <div class="mobile-menu" id="mobileMenu" hidden>
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#collection" data-nav="collection">Collection</a>
+        <a href="#outlet" data-nav="outlet">Outlet</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+        <a class="mobile-book js-book" href="https://wa.me/8801892580609" target="_blank" rel="noopener"><i class="bi bi-calendar-check-fill" aria-hidden="true"></i> Book Home Measurement <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+        <div class="mobile-menu-foot">
+          <a href="tel:+8801892580609"><i class="bi bi-telephone-fill" aria-hidden="true"></i> 01892-580609</a>
+          <span><i class="bi bi-buildings-fill" aria-hidden="true"></i> Factory: Dhalibari, Bashundhara</span>
+        </div>
+      </div>
+    </div>
+  </header>
 
-<a class="bag-pill" id="bagPill" href="./bag/" hidden>
-  <span class="bag-pill-label">View bag</span>
-  <span class="bag-pill-total" id="bagPillTotal"></span>
-</a>
-<div class="toast-stack" id="toastStack" aria-live="polite"></div>
-<div class="modal-root" id="modalRoot"></div>
-<div class="curtain-transition" id="curtainTransition" aria-hidden="true"></div>
-<noscript><p class="noscript-note">This demo shop needs JavaScript for booking and the bag. Please enable JavaScript to continue.</p></noscript>
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="home">
+      <div class="hero-media" aria-hidden="true">
+        <video id="heroVideo" muted loop playsinline preload="metadata" poster="assets/img/hero-poster.jpg"></video>
+        <div class="hero-shade"></div>
+      </div>
+      <div class="container-xl hero-content">
+        <p class="hero-eyebrow" data-hero><span class="eyebrow-line"></span>Dola Fashion · Dhaka</p>
+        <h1 class="hero-title">
+          <span class="hero-line" data-hero>Your Perfect Fit,</span>
+          <span class="hero-line" data-hero>Designed <em>Around You.</em></span>
+        </h1>
+        <p class="hero-text" data-hero>Discover personalized fashion with professional home measurement and beautifully crafted outfits designed exclusively for you.</p>
+        <div class="hero-actions" data-hero>
+          <a class="btn-gold js-book" href="https://wa.me/8801892580609" target="_blank" rel="noopener"><i class="bi bi-calendar-check-fill" aria-hidden="true"></i> BOOK HOME MEASUREMENT <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+          <a class="btn-ghost" href="https://wa.me/8801892580609?text=Hello%20Dola%20Fashion%2C%20I%20want%20to%20know%20more." target="_blank" rel="noopener"><svg class="brand-icon" aria-hidden="true"><use href="#icon-whatsapp"></use></svg> CONTACT US</a>
+        </div>
+        <ul class="hero-info" data-hero>
+          <li><strong>Starting from ৳500</strong><span>Stitching</span></li>
+          <li><strong>Serving: Dhaka</strong><span lang="bn">বাসায় এসে মাপ নেওয়া হয়</span></li>
+          <li><strong>Outlet</strong><span>Level 3, Jamuna Future Park, Kuril, Dhaka 1229</span></li>
+        </ul>
+      </div>
+      <button class="video-toggle" id="videoToggle" type="button" aria-label="Pause hero video">
+        <i class="bi bi-pause-fill" aria-hidden="true"></i>
+      </button>
+      <a class="scroll-hint" href="#collection" aria-label="Scroll to collection">
+        <span>Scroll</span><i class="bi bi-arrow-down" aria-hidden="true"></i>
+      </a>
+    </section>
 
-<script defer src="./assets/js/data.js"></script>
-<script defer src="./assets/js/core.js"></script>
-<script defer src="./assets/js/anim.js"></script>
-<script defer src="./assets/js/home.js"></script>
-<script defer src="./assets/js/views.js"></script>
-<script defer src="./assets/js/footer.js"></script>
-<script defer src="./assets/js/app.js"></script>
+    <!-- Ticker -->
+    <div class="ticker" aria-label="Three piece, kurti, dress, gown, home measurement in Dhaka, Jamuna Future Park">
+      <div class="ticker-track" id="tickerTrack">
+        <div class="ticker-group">
+          <span>Three Piece</span><i class="bi bi-scissors" aria-hidden="true"></i><span>Kurti</span><i class="bi bi-scissors" aria-hidden="true"></i><span>Dress</span><i class="bi bi-scissors" aria-hidden="true"></i><span>Gown</span><i class="bi bi-scissors" aria-hidden="true"></i>
+          <span>Home Measurement in Dhaka</span><i class="bi bi-scissors" aria-hidden="true"></i><span>Stitching from ৳500</span><i class="bi bi-scissors" aria-hidden="true"></i>
+          <span>Jamuna Future Park, Level 3</span><i class="bi bi-scissors" aria-hidden="true"></i><span lang="bn">আপনার মাপে, আপনার পছন্দে</span><i class="bi bi-scissors" aria-hidden="true"></i>
+        </div>
+        <div class="ticker-group" aria-hidden="true">
+          <span>Three Piece</span><i class="bi bi-scissors" aria-hidden="true"></i><span>Kurti</span><i class="bi bi-scissors" aria-hidden="true"></i><span>Dress</span><i class="bi bi-scissors" aria-hidden="true"></i><span>Gown</span><i class="bi bi-scissors" aria-hidden="true"></i>
+          <span>Home Measurement in Dhaka</span><i class="bi bi-scissors" aria-hidden="true"></i><span>Stitching from ৳500</span><i class="bi bi-scissors" aria-hidden="true"></i>
+          <span>Jamuna Future Park, Level 3</span><i class="bi bi-scissors" aria-hidden="true"></i><span lang="bn">আপনার মাপে, আপনার পছন্দে</span><i class="bi bi-scissors" aria-hidden="true"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- Collection -->
+    <section class="section collection" id="collection">
+      <div class="container-xl">
+        <div class="section-head" data-reveal>
+          <p class="section-eyebrow"><span class="eyebrow-line dark"></span>What we stitch</p>
+          <h2>Our Collection</h2><span class="head-rule" aria-hidden="true"></span>
+          <p class="section-lead">Pick a style, send us a message, and we will stitch it to your measurement.</p>
+        </div>
+        <div class="row g-4 collection-grid" id="collectionGrid">
+          <div class="col-6 col-lg-3" data-reveal>
+            <article class="collection-card">
+              <figure class="card-media">
+                <span class="corner-frame" aria-hidden="true"></span>
+                <picture>
+                  <source srcset="assets/img/collection-three-piece.webp" type="image/webp">
+                  <img src="assets/img/collection-three-piece.jpg" alt="Emerald three piece with gold work and a beige dupatta" width="900" height="1200" loading="lazy">
+                </picture>
+                <span class="card-tag">Most loved</span>
+              </figure>
+              <div class="card-body">
+                <h3>Three Piece</h3>
+                <p>Kameez, bottom and dupatta that sit right together.</p>
+                <a class="card-btn" target="_blank" rel="noopener" href="https://wa.me/8801892580609?text=Hello%20Dola%20Fashion%2C%20I%20want%20to%20order%20a%20Three%20Piece.%20Please%20share%20the%20details."><svg class="brand-icon" aria-hidden="true"><use href="#icon-whatsapp"></use></svg> Order on WhatsApp</a>
+              </div>
+            </article>
+          </div>
+          <div class="col-6 col-lg-3" data-reveal>
+            <article class="collection-card">
+              <figure class="card-media">
+                <span class="corner-frame" aria-hidden="true"></span>
+                <picture>
+                  <source srcset="assets/img/collection-kurti.webp" type="image/webp">
+                  <img src="assets/img/collection-kurti.jpg" alt="Beige kurti with light gold work, worn with white trousers" width="900" height="1200" loading="lazy">
+                </picture>
+              </figure>
+              <div class="card-body">
+                <h3>Kurti</h3>
+                <p>Easy to wear to class, to work or out with friends.</p>
+                <a class="card-btn" target="_blank" rel="noopener" href="https://wa.me/8801892580609?text=Hello%20Dola%20Fashion%2C%20I%20want%20to%20order%20a%20Kurti.%20Please%20share%20the%20details."><svg class="brand-icon" aria-hidden="true"><use href="#icon-whatsapp"></use></svg> Order on WhatsApp</a>
+              </div>
+            </article>
+          </div>
+          <div class="col-6 col-lg-3" data-reveal>
+            <article class="collection-card">
+              <figure class="card-media">
+                <span class="corner-frame" aria-hidden="true"></span>
+                <picture>
+                  <source srcset="assets/img/collection-dress.webp" type="image/webp">
+                  <img src="assets/img/collection-dress.jpg" alt="Long black evening dress with gold embroidery" width="900" height="1200" loading="lazy">
+                </picture>
+              </figure>
+              <div class="card-body">
+                <h3>Dress</h3>
+                <p>Tell us the length and sleeve you are comfortable in.</p>
+                <a class="card-btn" target="_blank" rel="noopener" href="https://wa.me/8801892580609?text=Hello%20Dola%20Fashion%2C%20I%20want%20to%20order%20a%20Dress.%20Please%20share%20the%20details."><svg class="brand-icon" aria-hidden="true"><use href="#icon-whatsapp"></use></svg> Order on WhatsApp</a>
+              </div>
+            </article>
+          </div>
+          <div class="col-6 col-lg-3" data-reveal>
+            <article class="collection-card">
+              <figure class="card-media">
+                <span class="corner-frame" aria-hidden="true"></span>
+                <picture>
+                  <source srcset="assets/img/collection-gown.webp" type="image/webp">
+                  <img src="assets/img/collection-gown.jpg" alt="Deep maroon gown with gold border work" width="864" height="1152" loading="lazy">
+                </picture>
+                <span class="card-tag">For big days</span>
+              </figure>
+              <div class="card-body">
+                <h3>Gown</h3>
+                <p>A long, graceful piece for weddings and parties.</p>
+                <a class="card-btn" target="_blank" rel="noopener" href="https://wa.me/8801892580609?text=Hello%20Dola%20Fashion%2C%20I%20want%20to%20order%20a%20Gown.%20Please%20share%20the%20details."><svg class="brand-icon" aria-hidden="true"><use href="#icon-whatsapp"></use></svg> Order on WhatsApp</a>
+              </div>
+            </article>
+          </div>
+        </div>
+        <div class="collection-controls" id="collectionControls">
+          <button type="button" class="carousel-arrow" id="collectionPrev" aria-label="Previous item"><i class="bi bi-arrow-left" aria-hidden="true"></i></button>
+          <div class="carousel-dots" id="collectionDots" role="tablist" aria-label="Collection items"></div>
+          <button type="button" class="carousel-arrow" id="collectionNext" aria-label="Next item"><i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+        </div>
+        <p class="collection-note" data-reveal>Not sure which one suits you? <a href="https://wa.me/8801892580609?text=Hello%20Dola%20Fashion%2C%20please%20help%20me%20choose%20a%20style." target="_blank" rel="noopener">Message us on WhatsApp</a> and we will help you choose.</p>
+      </div>
+    </section>
+
+    <!-- 6 Steps: left to right, like the old Dola site, more gorgeous -->
+    <section class="section steps journey" id="steps" aria-labelledby="stepsTitle">
+      <div class="container-xl">
+        <div class="journey-head" data-reveal>
+          <p class="section-eyebrow"><span class="eyebrow-line dark"></span>How it works</p>
+          <h2 id="stepsTitle">Six steps from your door<br>to your wardrobe</h2>
+          <span class="head-rule" aria-hidden="true"></span>
+          <p class="section-lead">Scroll to follow the journey, or select a step.</p>
+        </div>
+        <div class="journey-progress" aria-hidden="true"><span id="journeyLineFill"></span></div>
+        <ol class="journey-list">
+            <li class="journey-step is-active" data-journey-step="0" data-reveal>
+              <button type="button" class="journey-btn" data-journey-btn="0" aria-pressed="true" aria-label="Step 1: Choose your service">
+                <span class="journey-thumb">
+                  <span class="corner-frame" aria-hidden="true"></span>
+                  <picture><source srcset="assets/img/step-1-book.webp" type="image/webp"><img src="assets/img/step-1-book.jpg" alt="Talking about an outfit at Dola Fashion" width="640" height="480" loading="lazy"></picture>
+                  <span class="journey-num" aria-hidden="true">1</span>
+                </span>
+                <span class="journey-copy">
+                  <span class="journey-kicker"><i class="bi bi-house-heart-fill" aria-hidden="true"></i> Step 1 of 6</span>
+                  <strong>Choose your service</strong>
+                  <span class="journey-desc">Home visit, a saved measurement, or our outlet.</span>
+                </span>
+                <span class="journey-arrow" aria-hidden="true"><i class="bi bi-arrow-right"></i></span>
+              </button>
+            </li>
+            <li class="journey-step" data-journey-step="1" data-reveal>
+              <button type="button" class="journey-btn" data-journey-btn="1" aria-pressed="false" aria-label="Step 2: Pick the garment">
+                <span class="journey-thumb">
+                  <span class="corner-frame" aria-hidden="true"></span>
+                  <picture><source srcset="assets/img/collection-three-piece.webp" type="image/webp"><img src="assets/img/collection-three-piece.jpg" alt="Emerald three piece with gold work" width="640" height="480" loading="lazy"></picture>
+                  <span class="journey-num" aria-hidden="true">2</span>
+                </span>
+                <span class="journey-copy">
+                  <span class="journey-kicker"><i class="bi bi-bag-heart-fill" aria-hidden="true"></i> Step 2 of 6</span>
+                  <strong>Pick the garment</strong>
+                  <span class="journey-desc">Three piece, kurti, dress or something of your own.</span>
+                </span>
+                <span class="journey-arrow" aria-hidden="true"><i class="bi bi-arrow-right"></i></span>
+              </button>
+            </li>
+            <li class="journey-step" data-journey-step="2" data-reveal>
+              <button type="button" class="journey-btn" data-journey-btn="2" aria-pressed="false" aria-label="Step 3: Bring the design">
+                <span class="journey-thumb">
+                  <span class="corner-frame" aria-hidden="true"></span>
+                  <picture><source srcset="assets/img/collection-gown.webp" type="image/webp"><img src="assets/img/collection-gown.jpg" alt="A maroon gown design with gold work" width="640" height="480" loading="lazy"></picture>
+                  <span class="journey-num" aria-hidden="true">3</span>
+                </span>
+                <span class="journey-copy">
+                  <span class="journey-kicker"><i class="bi bi-pencil-square" aria-hidden="true"></i> Step 3 of 6</span>
+                  <strong>Bring the design</strong>
+                  <span class="journey-desc">Choose from the gallery, upload a photo, or describe it.</span>
+                </span>
+                <span class="journey-arrow" aria-hidden="true"><i class="bi bi-arrow-right"></i></span>
+              </button>
+            </li>
+            <li class="journey-step" data-journey-step="3" data-reveal>
+              <button type="button" class="journey-btn" data-journey-btn="3" aria-pressed="false" aria-label="Step 4: Select the fabric">
+                <span class="journey-thumb">
+                  <span class="corner-frame" aria-hidden="true"></span>
+                  <picture><source srcset="assets/img/step-3-fabric.webp" type="image/webp"><img src="assets/img/step-3-fabric.jpg" alt="Green and gold jamdani fabric in hand" width="640" height="480" loading="lazy"></picture>
+                  <span class="journey-num" aria-hidden="true">4</span>
+                </span>
+                <span class="journey-copy">
+                  <span class="journey-kicker"><i class="bi bi-scissors" aria-hidden="true"></i> Step 4 of 6</span>
+                  <strong>Select the fabric</strong>
+                  <span class="journey-desc">Ours or yours. Then neckline, sleeve and length.</span>
+                </span>
+                <span class="journey-arrow" aria-hidden="true"><i class="bi bi-arrow-right"></i></span>
+              </button>
+            </li>
+            <li class="journey-step" data-journey-step="4" data-reveal>
+              <button type="button" class="journey-btn" data-journey-btn="4" aria-pressed="false" aria-label="Step 5: Tell us where and when">
+                <span class="journey-thumb">
+                  <span class="corner-frame" aria-hidden="true"></span>
+                  <picture><source srcset="assets/img/outlet.webp" type="image/webp"><img src="assets/img/outlet.jpg" alt="Inside the Dola Fashion outlet" width="640" height="480" loading="lazy"></picture>
+                  <span class="journey-num" aria-hidden="true">5</span>
+                </span>
+                <span class="journey-copy">
+                  <span class="journey-kicker"><i class="bi bi-calendar-check-fill" aria-hidden="true"></i> Step 5 of 6</span>
+                  <strong>Tell us where and when</strong>
+                  <span class="journey-desc">Pick your area, date and a free time slot.</span>
+                </span>
+                <span class="journey-arrow" aria-hidden="true"><i class="bi bi-arrow-right"></i></span>
+              </button>
+            </li>
+            <li class="journey-step" data-journey-step="5" data-reveal>
+              <button type="button" class="journey-btn" data-journey-btn="5" aria-pressed="false" aria-label="Step 6: Confirm and track">
+                <span class="journey-thumb">
+                  <span class="corner-frame" aria-hidden="true"></span>
+                  <picture><source srcset="assets/img/step-6-delivery.webp" type="image/webp"><img src="assets/img/step-6-delivery.jpg" alt="Happy customer in her finished outfit" width="640" height="480" loading="lazy"></picture>
+                  <span class="journey-num" aria-hidden="true">6</span>
+                </span>
+                <span class="journey-copy">
+                  <span class="journey-kicker"><i class="bi bi-box-seam-fill" aria-hidden="true"></i> Step 6 of 6</span>
+                  <strong>Confirm and track</strong>
+                  <span class="journey-desc">Get a booking ID and follow your outfit to the door.</span>
+                </span>
+                <span class="journey-arrow" aria-hidden="true"><i class="bi bi-arrow-right"></i></span>
+              </button>
+            </li>
+        </ol>
+        <div class="journey-cta" data-reveal>
+          <a class="btn-book btn-book-lg js-book" href="https://wa.me/8801892580609" target="_blank" rel="noopener"><i class="bi bi-calendar-check-fill" aria-hidden="true"></i><span>Start booking</span><i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+          <span lang="bn">বাসায় এসে মাপ নেওয়া হয়, ঢাকার ভেতরে</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Outlet -->
+    <section class="section outlet" id="outlet">
+      <div class="container-xl">
+        <div class="section-head" data-reveal>
+          <p class="section-eyebrow"><span class="eyebrow-line dark"></span>Visit us</p>
+          <h2>Our Outlet</h2><span class="head-rule" aria-hidden="true"></span>
+          <p class="section-lead">Come and see the fabric in your hand, or book a home measurement and we will come to you.</p>
+        </div>
+        <div class="row g-4 align-items-stretch">
+          <div class="col-lg-7" data-reveal>
+            <figure class="outlet-media">
+              <span class="corner-frame light" aria-hidden="true"></span>
+              <picture>
+                <source srcset="assets/img/outlet.webp" type="image/webp">
+                <img src="assets/img/outlet.jpg" alt="Inside the Dola Fashion outlet, with racks of colourful outfits" width="1200" height="800" loading="lazy">
+              </picture>
+              <figcaption>Level 3, Jamuna Future Park</figcaption>
+            </figure>
+          </div>
+          <div class="col-lg-5" data-reveal>
+            <div class="outlet-card">
+              <h3>Dola Fashion Outlet</h3>
+              <ul class="outlet-list">
+                <li><i class="bi bi-clock-fill" aria-hidden="true"></i><div><strong>Open</strong><span>11:00 AM to 8:00 PM</span></div></li>
+                <li><i class="bi bi-geo-alt-fill" aria-hidden="true"></i><div><strong>Address</strong><span>Level 3, Jamuna Future Park, Kuril, Dhaka 1229</span></div></li>
+                <li><i class="bi bi-telephone-fill" aria-hidden="true"></i><div><strong>Call or WhatsApp</strong><span><a href="tel:+8801892580609">01892-580609</a></span></div></li>
+                <li><i class="bi bi-envelope-fill" aria-hidden="true"></i><div><strong>Email</strong><span><a href="mailto:info@dolafashion.bd">info@dolafashion.bd</a></span></div></li>
+              </ul>
+              <div class="outlet-actions">
+                <a class="btn-dark" href="https://www.google.com/maps/dir/?api=1&destination=Jamuna+Future+Park,+Kuril,+Dhaka+1229" target="_blank" rel="noopener"><i class="bi bi-signpost-2-fill" aria-hidden="true"></i> Get Directions</a>
+                <a class="btn-book btn-book-lg js-book" href="https://wa.me/8801892580609" target="_blank" rel="noopener"><i class="bi bi-calendar-check-fill" aria-hidden="true"></i><span>Book Home Measurement</span><i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="map-wrap" data-reveal>
+          <iframe title="Map: Jamuna Future Park, Kuril, Dhaka 1229" src="https://www.google.com/maps?q=Jamuna%20Future%20Park%2C%20Kuril%2C%20Dhaka%201229&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer / Contact -->
+  <footer class="footer" id="contact">
+    <div class="container-xl">
+      <div class="row g-5 footer-grid">
+        <div class="col-md-6 col-lg-3" data-reveal>
+          <a class="footer-brand" href="#home" aria-label="Dola Fashion — home">
+            <img src="assets/img/dola-logo.png" alt="DOLA" width="1136" height="336" loading="lazy">
+          </a>
+          <h3 class="footer-heading">Stitched to your fit</h3>
+          <p class="footer-text">Three piece, kurti, dress and gown, made to your measurement. Home measurement in Dhaka, stitching from ৳500.</p>
+          <p class="footer-text" lang="bn">ঢাকার ভেতরে বাসায় এসে মাপ নেওয়া হয়।</p>
+          <address class="footer-address">
+            <i class="bi bi-geo-alt-fill" aria-hidden="true"></i>
+            <span>Level 3, Jamuna Future Park,<br>Kuril, Dhaka 1229</span>
+          </address>
+          <a class="footer-map-link" href="https://www.google.com/maps/dir/?api=1&destination=Jamuna+Future+Park,+Kuril,+Dhaka+1229" target="_blank" rel="noopener"><i class="bi bi-map-fill" aria-hidden="true"></i> See location on Google Map</a>
+          <div class="factory-box">
+            <span class="factory-icon"><i class="bi bi-buildings-fill" aria-hidden="true"></i></span>
+            <div>
+              <strong>Factory Location</strong>
+              <span id="factoryLocationText">Dhalibari, Bashundhara, Dhaka</span>
+              <a id="factoryMapLink" href="https://www.google.com/maps/search/?api=1&query=Dhalibari%2C+Bashundhara%2C+Dhaka" target="_blank" rel="noopener">See on Google Map <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+            </div>
+          </div>
+          <nav class="footer-social" aria-label="Dola Fashion on social media">
+            <a href="https://www.facebook.com/dolafashionhouse" target="_blank" rel="noopener" aria-label="Facebook"><svg class="brand-icon" aria-hidden="true"><use href="#icon-facebook"></use></svg></a>
+            <a href="https://www.instagram.com/dolafashionh" target="_blank" rel="noopener" aria-label="Instagram"><svg class="brand-icon" aria-hidden="true"><use href="#icon-instagram"></use></svg></a>
+            <a href="https://www.linkedin.com/in/dola-fashion-house-74461a3b3" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="brand-icon" aria-hidden="true"><use href="#icon-linkedin"></use></svg></a>
+            <a href="https://wa.me/8801892580609" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="brand-icon" aria-hidden="true"><use href="#icon-whatsapp"></use></svg></a>
+          </nav>
+        </div>
+        <div class="col-6 col-lg-2" data-reveal>
+          <h3 class="footer-title">Collection</h3>
+          <ul class="footer-links">
+            <li><a href="#collection">Three Piece</a></li>
+            <li><a href="#collection">Kurti</a></li>
+            <li><a href="#collection">Dress</a></li>
+            <li><a href="#collection">Gown</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2" data-reveal>
+          <h3 class="footer-title">Useful Links</h3>
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#collection">Collection</a></li>
+            <li><a href="#outlet">Outlet</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a class="js-book" href="https://wa.me/8801892580609" target="_blank" rel="noopener">Book Home Measurement</a></li>
+            <li><a href="tel:+8801892580609">Call 01892-580609</a></li>
+          </ul>
+        </div>
+        <div class="col-md-12 col-lg-5" data-reveal>
+          <h3 class="footer-title">Send a Message</h3>
+          <p class="footer-text">Write your message here. It will open in WhatsApp, ready to send.</p>
+          <form class="message-form" id="messageForm" novalidate>
+            <div class="row g-3">
+              <div class="col-sm-6">
+                <label for="fieldName">Your name</label>
+                <input id="fieldName" name="name" type="text" autocomplete="name" placeholder="e.g. Fatema Rahman" required>
+              </div>
+              <div class="col-sm-6">
+                <label for="fieldPhone">Phone number</label>
+                <input id="fieldPhone" name="phone" type="tel" autocomplete="tel" placeholder="01XXXXXXXXX" required>
+              </div>
+              <div class="col-12">
+                <label for="fieldEmail">Email <span class="optional">(optional)</span></label>
+                <input id="fieldEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com">
+              </div>
+              <div class="col-12">
+                <label for="fieldMessage">Message</label>
+                <textarea id="fieldMessage" name="message" rows="3" placeholder="I want a three piece. Please tell me the price and time." required></textarea>
+              </div>
+            </div>
+            <p class="form-error" id="formError" role="alert" hidden></p>
+            <button class="btn-gold form-submit" type="submit"><svg class="brand-icon" aria-hidden="true"><use href="#icon-whatsapp"></use></svg> Send on WhatsApp</button>
+            <p class="form-fallback" id="formFallback" hidden>WhatsApp did not open? <a id="formFallbackLink" href="https://wa.me/8801892580609" target="_blank" rel="noopener">Tap here to send your message</a>.</p>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© <span id="year">2026</span> Dola Fashion. All rights reserved.</p>
+        <p>Level 3, Jamuna Future Park, Kuril, Dhaka 1229 · <a href="tel:+8801892580609">01892-580609</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <a class="fab-whatsapp" href="https://wa.me/8801892580609?text=Hello%20Dola%20Fashion%2C%20I%20want%20to%20know%20more." target="_blank" rel="noopener" aria-label="Chat with Dola Fashion on WhatsApp">
+    <svg class="brand-icon brand-icon-fab" aria-hidden="true"><use href="#icon-whatsapp-white"></use></svg>
+    <span class="fab-label">Chat with us</span>
+  </a>
+  <button class="top-up" id="topUp" type="button" aria-label="Back to top">
+    <i class="bi bi-arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="assets/js/main.js?v=8"></script>
+  <script src="assets/js/v8.js?v=8"></script>
 </body>
 </html>
