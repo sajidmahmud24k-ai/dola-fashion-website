@@ -52,7 +52,7 @@ Link পেলে শুধু এই একটা কাজ:
 - `index.html` — পুরো page
 - `assets/css/style.css` — design
 - `assets/js/main.js` — button, form, menu, animation
-- `assets/js/v7.js` — বাংলা/English switch আর phone-এর collection carousel
+- `assets/js/v8.js` — বাংলা/English switch আর phone-এর collection carousel
 - `assets/img/` — logo, favicon, collection আর outlet-এর ছবি
 - `assets/video/hero.mp4` — বড় screen-এর hero video
 - `assets/video/hero-mobile.mp4` — phone-এর জন্য হালকা video
@@ -94,3 +94,24 @@ Google Map linkসহ। ঠিকানা বদলালে `assets/js/main.j
 - Page খুললে প্রায় ৩ সেকেন্ডের intro, tap/click করলেই skip হয়ে hero আসে
 - 6 Steps-এ **golden chain line**: ছোট ছোট সোনালি বিন্দু আর link ring দিয়ে
   cardগুলো ১ থেকে ৬ পর্যন্ত যুক্ত, scroll/click-এ chain জ্বলে ওঠে
+
+## Live link আর branch
+
+- **Live website:** https://sajidmahmud24k-ai.github.io/dola-fashion-website/
+  (এখনকার v8 landing page; `main` branch থেকে আসে)
+- `main` branch — এখনকার live version। সব নতুন কাজ এখানেই হয়।
+- `backup-old-v4-2026-12-27` branch — পুরনো v4 version-এর backup copy।
+  Live site এখান থেকে আসে না; শুধু পুরনো version ফিরে দেখার জন্য রাখা।
+
+## Root-এর বাকি folder গুলো কী
+
+Root-এ `about/`, `shop/`, `book/`, `collections/`, `outlet/`-এর মতো অনেক
+folder আছে — এগুলো আগের multi-page site-এর page। এখনকার landing page
+হলো root-এর `index.html` আর `assets/` (`assets/css/style.css`,
+`assets/js/`, `assets/img/` ছবি, `assets/video/` hero ও পর্দার video)।
+পুরনো folder গুলো delete করা হয়নি, যাতে আগের কাজ হারিয়ে না যায়।
+`assets/`-এর ওপরের স্তরে আগের site-এর অনেক ছবিও আছে; নতুন landing-এর
+ছবি `assets/img/`-তে।
+
+এটা demo version — Book button এখন WhatsApp-এ যায়, Google Form link
+বসানো বাকি (ওপরে নিয়ম লেখা আছে)।
